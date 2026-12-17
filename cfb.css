@@ -64,3 +64,24 @@
 #cfb-modal .m-tile .l{font-size:10px;color:#94a3b8;text-transform:uppercase;font-weight:800;letter-spacing:.04em}
 #cfb-modal .m-tile .v{font-size:17px;font-weight:900;color:#fff;margin-top:2px}
 #cfb-modal .m-tile .s{font-size:10.5px;color:#94a3b8;margin-top:1px}
+/* Bowl Season & Playoff view (Dec 12 preview). Additive: dark rounded pills, no browser-default controls. */
+.bwbn{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:8px 0 10px;padding:10px 14px;border-radius:14px;border:1px solid var(--line);background:linear-gradient(180deg,#101a31,#0d1629);color:var(--txt);text-decoration:none}
+.bwbn[hidden]{display:none}
+.bwbn b{font-size:13px}.bwbn span{flex:1;min-width:180px;color:var(--mut);font-size:12.5px}.bwbn i{font-style:normal;font-weight:800;font-size:12px;color:var(--acc);border:1px solid var(--acc);border-radius:999px;padding:6px 12px;white-space:nowrap}
+.bwbn.hot{border-color:var(--acc);box-shadow:0 0 0 1px #38d0f033 inset}
+.bw-day{margin:18px 0 8px;font-size:14px;color:var(--txt)}
+.bw-card .bw-head{margin-bottom:2px}.bw-title{font-weight:800;font-size:14.5px;margin:2px 0 1px}
+.bw-pill{display:inline-block;font-size:10.5px;font-weight:800;letter-spacing:.04em;text-transform:uppercase;border:1px solid var(--line);background:var(--panel2);color:var(--mut);border-radius:999px;padding:2px 9px}
+.bw-pill.cfp{border-color:#a3e63566;color:#a3e635;background:#a3e63512}.bw-pill.live{border-color:#ff5d6c88;color:#ff8a95;background:#ff5d6c14}
+.bw-logo{display:inline-block;width:26px;height:26px;border-radius:50%;background:var(--panel2);border:1px dashed var(--line)}
+.bw-line{margin-top:8px;padding-top:8px;border-top:1px solid var(--line);font-size:12.5px}.bw-line .l{color:var(--mut);font-size:10.5px;font-weight:800;letter-spacing:.05em;text-transform:uppercase}
+.bw-where{margin-top:4px}
+.bw-res{margin:22px 0 8px;border:1px solid var(--line);border-radius:14px;background:var(--panel)}.bw-res[hidden]{display:none}
+.bw-res>summary{list-style:none;cursor:pointer;padding:12px 16px;font-weight:800;font-size:13px;min-height:44px;display:flex;align-items:center;gap:8px;border-radius:14px}.bw-res>summary::-webkit-details-marker{display:none}
+.bw-res>summary::after{content:"▾";margin-left:auto;color:var(--mut)}.bw-res[open]>summary::after{content:"▴"}
+.bw-n{background:var(--panel2);border:1px solid var(--line);border-radius:999px;padding:1px 9px;font-size:11px;color:var(--mut)}
+#bwresl{padding:0 16px 10px}.bw-rrow{display:grid;grid-template-columns:90px 1fr auto;gap:10px;padding:8px 0;border-top:1px solid var(--line);font-size:12.5px}
+@media (max-width:640px){.bw-rrow{grid-template-columns:1fr;gap:2px}}
+@media (pointer:coarse){.grib button{min-height:40px;padding:6px 14px}}
+
+@media (max-width:767px){body.cfb-side .w{padding-top:58px}}   /* the sidebar toggle floats over the first line on phones; give the page room so it never covers a heading */
