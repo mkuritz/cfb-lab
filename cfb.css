@@ -85,3 +85,32 @@
 @media (pointer:coarse){.grib button{min-height:40px;padding:6px 14px}}
 
 @media (max-width:767px){body.cfb-side .w{padding-top:58px}}   /* the sidebar toggle floats over the first line on phones; give the page room so it never covers a heading */
+/* Bowl-season layer (preview Dec 21): dark-pill team/matchup controls, pop-up layout, view tabs, Power row highlight */
+.bw-vtabs{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0 4px}.bw-vtabs[hidden]{display:none}
+.bw-vtabs a{display:inline-flex;align-items:center;min-height:40px;padding:8px 16px;border-radius:999px;border:1px solid var(--line);background:var(--panel2);color:var(--mut);font-weight:800;font-size:12.5px;text-decoration:none}
+.bw-vtabs a.on{border-color:var(--acc);color:var(--txt);background:#38d0f01a;box-shadow:0 0 0 1px #38d0f033 inset}
+.bw-tpill{display:inline-flex;align-items:center;gap:6px;min-height:34px;padding:5px 12px;border-radius:999px;border:1px solid #2a3b5f;background:#131f37;color:#e6edf6;font:inherit;font-weight:800;font-size:13px;cursor:pointer;text-decoration:none;line-height:1.2;max-width:100%}
+.bw-tpill:hover,.bw-tpill:focus-visible{border-color:var(--acc);background:#182848;outline:none}
+.bw-tpill img{width:20px;height:20px;object-fit:contain}
+.bw-tpill.tbd{cursor:default;color:var(--mut);border-style:dashed}
+.bw-tslot{display:inline-flex;min-width:0}
+.bw-card .bw-head{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.bw-mbtn{margin-left:auto;min-height:32px;padding:4px 12px;font-size:12px;color:#7dd3fc}
+.bw-card.bw-islive{border-color:#ff5d6c66}
+.bw-pill.fin{border-color:#8ee04a55;color:#8ee04a;background:#8ee04a12}
+.bw-pill.live{animation:bwpulse 1.8s ease-in-out infinite}
+@keyframes bwpulse{0%,100%{opacity:1}50%{opacity:.55}}
+.bw-rrow{align-items:center}
+.bw-mhead{display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin-top:4px}
+.bw-mtitle{font-size:20px;font-weight:900;margin:8px 0 2px}
+.bw-mteams{display:grid;gap:8px;margin:14px 0 6px}
+.bw-mside{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:10px;align-items:center;padding:8px 10px;border-radius:14px;background:#0d1629;border:1px solid #1e293b}
+.bw-msc{font-size:20px;font-weight:900}
+.bw-mat{text-align:center}
+.bw-macts{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.bw-mh{margin:16px 0 6px;font-size:13px;text-transform:uppercase;letter-spacing:.04em;color:#94a3b8}
+.bw-tgame{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:9px 10px;border-radius:12px;background:#0d1629;border:1px solid #1e293b;margin:6px 0;font-size:13px}
+.bw-tgame>span:last-child{display:flex;align-items:center;gap:8px;white-space:nowrap}
+tr.cfb-t-hl>td{background:#38d0f024!important;box-shadow:inset 0 2px 0 var(--acc),inset 0 -2px 0 var(--acc)}
+tr.cfb-t-hl>td:first-child{box-shadow:inset 3px 0 0 var(--acc),inset 0 2px 0 var(--acc),inset 0 -2px 0 var(--acc)}
+@media (max-width:640px){.bw-tpill{min-height:38px}.bw-mbtn{min-height:36px}.bw-vtabs a{flex:1;justify-content:center}#cfb-modal .bw-mtitle{font-size:18px}}

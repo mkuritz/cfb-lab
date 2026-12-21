@@ -1,9 +1,9 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><script src="https://sportslabshq.com/sl/ds.js?v=1"></script><meta name="viewport" content="width=device-width,initial-scale=1"><title>Matchups & Slate · CFB Hub · Sports Labs</title><link rel="stylesheet" href="style.css"><link rel="stylesheet" href="v2.css"><link rel="stylesheet" href="cfb.css"><script src="https://sportslabshq.com/sl/sl-sports.js?v=2"></script><script src="navcfg.js?v=1212a"></script><script src="tailcard.js?v=1"></script><script src="cfb.js?v=1212a"></script><script defer src="cfb-sidenav.js?v=1212a"></script></head><body><div class="w"><h2 id="ixh" style="margin-top:14px">Week <span id="wk"></span> Matchups, Starters &amp; Player Props</h2><p class="mut sm" id="ixs">Ours vs the book: our win chance and spread from Sports Labs ratings next to the books' no-vig fair chance and consensus line, plus Explosive Play, Trench/Havoc, Red-Zone Finishing, Stadium Weather Physics, and Top Starter Player Props. Times ET.</p>
-<div id="mainview"><a id="bowlbn" class="bwbn" href="#bowls" hidden></a><div id="kbar"></div>
+<!doctype html><html lang="en"><head><meta charset="utf-8"><script src="https://sportslabshq.com/sl/ds.js?v=1"></script><meta name="viewport" content="width=device-width,initial-scale=1"><title>Matchups & Slate · CFB Hub · Sports Labs</title><link rel="stylesheet" href="style.css"><link rel="stylesheet" href="v2.css"><link rel="stylesheet" href="cfb.css?v=1221a"><script src="https://sportslabshq.com/sl/sl-sports.js?v=2"></script><script src="navcfg.js?v=1212a"></script><script src="tailcard.js?v=1"></script><script src="cfb.js?v=1212a"></script><script defer src="cfb-sidenav.js?v=1212a"></script><script defer src="cfb-bowls.js?v=1221a"></script></head><body><div class="w"><h2 id="ixh" style="margin-top:14px">Week <span id="wk"></span> Matchups, Starters &amp; Player Props</h2><p class="mut sm" id="ixs">Ours vs the book: our win chance and spread from Sports Labs ratings next to the books' no-vig fair chance and consensus line, plus Explosive Play, Trench/Havoc, Red-Zone Finishing, Stadium Weather Physics, and Top Starter Player Props. Times ET.</p>
+<div id="mainview"><div class="bw-vtabs" id="wktabs" hidden><a href="#bowls">Bowls &amp; CFP</a><a class="on" href="#week15">Week 15 results</a></div><a id="bowlbn" class="bwbn" href="#bowls" hidden></a><div id="kbar"></div>
 <div class="grib" id="qrib" aria-label="Quick filters"></div>
 <div class="grib" id="gmrib" aria-label="Game filter"></div>
 <div class="ctl"><select class="v2" id="cf"><option value="">All conferences</option></select><select class="v2" id="so"><option value="t">Kickoff time</option><option value="e">Biggest edge</option></select><a href="props.html" class="chip" style="text-decoration:none">🏈 Player Props →</a><a href="anytime-td.html" class="chip" style="text-decoration:none">🎯 Anytime TD →</a><a href="lines.html" class="chip" style="text-decoration:none">📉 Lines &amp; Injuries →</a></div><div class="gl" id="out"></div>
-<footer>Fair chance = average of each book's de-vigged moneyline, shown only with 2+ books. Edge = our win chance minus fair chance. Weather: MET Norway (CC BY 4.0). Ratings model; not a guarantee.</footer></div><div id="bowlview" hidden><div class="grib bwrib" id="bwrib" aria-label="Schedule filter"></div><div id="bowlbody"></div>
+<footer>Fair chance = average of each book's de-vigged moneyline, shown only with 2+ books. Edge = our win chance minus fair chance. Weather: MET Norway (CC BY 4.0). Ratings model; not a guarantee.</footer></div><div id="bowlview" hidden><div class="bw-vtabs" id="bwtabs" hidden><a class="on" href="#bowls">Bowls &amp; CFP</a><a href="#week15">Week 15 results</a></div><div class="grib bwrib" id="bwrib" aria-label="Schedule filter"></div><div id="bowlbody"></div>
 <details class="bw-res" id="bwres" hidden><summary>Results <span class="bw-n" id="bwresn">0</span></summary><div id="bwresl"></div></details>
 <footer>Times are Eastern. Our line is our team-ratings spread on a neutral field (home edge only at campus sites); it does not yet reflect opt-outs, transfers or late injuries. Book prices and player props are not on bowl games yet. Win chance is shown only when both teams are set.</footer></div></div><script>CFB.data(function(D){var E=CFB.E,QF="",GF="";wk.textContent=D.next;var cs=[...new Set(D.games.map(g=>D.teams[g.h].conf).concat(D.games.map(g=>D.teams[g.a].conf)).filter(Boolean))].sort();cf.innerHTML+=cs.map(c=>"<option>"+E(c)+"</option>").join("");
 function sp(v){return v==null?"—":(v>0?"+":"")+v}
@@ -65,7 +65,7 @@ function bwCard(g){
  if(g.ours_sp!=null){var fv=g.ours_sp>=0?g.h:g.a,mag=Math.abs(g.ours_sp);line='<div class="bw-line"><span class="l">Our line</span> <b>'+(mag<0.05?"Pick'em":E(fv.ab)+" -"+mag.toFixed(1))+'</b><span class="mut sm"> · '+(g.neu?"Neutral site":E(g.h.ab)+" hosts")+'</span></div>'}
  else line='<div class="bw-line mut sm">'+((g.h.tbd||g.a.tbd)?"Our line posts once both teams are set":"Our line: no rating for this matchup yet")+(g.neu?" · Neutral site":"")+'</div>';
  var where=[g.venue,g.loc].filter(Boolean).map(E).join(" · ");
- return '<div class="card gm bw-card"><div class="bw-head">'+pill+'</div><div class="bw-title">'+E(bwTitle(g))+'</div><div class="mut sm">'+(g.live?E(g.st):etTime(g.t))+(g.tv&&g.tv.length?" · "+E(g.tv.join(", ")):"")+'</div>'+bwSide(g.a,hp==null?null:1-hp,g)+bwSide(g.h,hp,g)+line+(where?'<div class="mut sm bw-where">'+where+'</div>':'')+'</div>'}
+ return '<div class="card gm bw-card" data-bw-id="'+E(g.id)+'"><div class="bw-head">'+pill+'</div><div class="bw-title">'+E(bwTitle(g))+'</div><div class="mut sm">'+(g.live?E(g.st):etTime(g.t))+(g.tv&&g.tv.length?" · "+E(g.tv.join(", ")):"")+'</div>'+bwSide(g.a,hp==null?null:1-hp,g)+bwSide(g.h,hp,g)+line+(where?'<div class="mut sm bw-where">'+where+'</div>':'')+'</div>'}
 function drawBowls(){
  if(!PS||!PS.games||!PS.games.length){bowlbody.innerHTML='<div class="card"><p class="mut" style="margin:0">The bowl and playoff schedule has not been published yet. It appears here as soon as it is.</p></div>';bwrib.innerHTML="";bwres.hidden=true;return}
  var G=PS.games,keys=["all","today","wk","bowl","cfp"].filter(function(k){return k=="all"||BP[k]&&G.some(BP[k])||BF==k});
@@ -86,13 +86,20 @@ function bwBanner(){
  var nx=up[0],board=D.games.some(function(g){return !g.done});
  bowlbn.hidden=false;bowlbn.className="bwbn"+(board?"":" hot");
  bowlbn.innerHTML='<b>Bowl Season &amp; Playoff</b><span>'+(board?"":"No regular-season games left on this board. ")+up.length+' games on the schedule · next: '+E(bwTitle(nx))+' · '+etDay(nx.t)+'</span><i>See the schedule →</i>'}
+function regDone(){return D.games.length>0&&D.games.every(function(g){return g.done})}
+function bowlDefault(){return regDone()&&!!(PS&&PS.games&&PS.games.length)}
 function showView(){
- var on=location.hash=="#bowls";
+ var hs=location.hash;
+ if((hs==""||hs=="#")&&bowlDefault()){hs="#bowls";try{history.replaceState(null,"","#bowls");window.dispatchEvent(new Event("hashchange"))}catch(e){}}
+ var on=hs=="#bowls";
  mainview.hidden=on;bowlview.hidden=!on;
  ixh.innerHTML=on?"Bowl Season &amp; College Football Playoff":H2;
  ixs.innerHTML=on?"Every postseason game the schedule has published, in ET. Our line comes from our team ratings. TBD means the teams are not set yet.":SB;
- if(on){drawBowls();window.scrollTo(0,0)}
+ if(on){drawBowls();if(window.CFB&&CFB.decorateBowls)CFB.decorateBowls();window.scrollTo(0,0)}
+ var bwv=document.getElementById("bwtabs");if(bwv)bwv.hidden=!bowlDefault();
+ var mnv=document.getElementById("wktabs");if(mnv)mnv.hidden=!(bowlDefault()&&!on);
 }
 window.addEventListener("hashchange",showView);
-fetch("data/postseason.json").then(function(r){return r.ok?r.json():null}).then(function(j){PS=j&&j.games?j:null}).catch(function(){PS=null}).then(function(){bwBanner();showView()});
+fetch("data/postseason.json").then(function(r){return r.ok?r.json():null}).then(function(j){PS=j&&j.games?j:null;window.CFB_PS=PS}).catch(function(){PS=null}).then(function(){bwBanner();showView();
+ if(window.CFB&&CFB.refreshBowlLive){CFB.refreshBowlLive(function(){bwBanner();showView()}).then(function(){CFB.scheduleBowlLive(function(){bwBanner();showView()})})}});
 })</script></body></html>
