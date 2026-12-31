@@ -302,6 +302,11 @@ function setMatchHeading(){
   wk=document.getElementById('wk'); if(wk) wk.textContent=n;
  }
  wk=document.getElementById('wk'); if(wk) wk.hidden=true;
+ var ss=document.getElementById('ixs');
+ if(ss){
+  if(ss.getAttribute('data-bh-sub')!=='1'){ ss.setAttribute('data-bh-saved', ss.innerHTML); ss.setAttribute('data-bh-sub','1'); }
+  ss.textContent='Standard matchup view for this bowl or playoff game, plus Edges & Angles, availability, coaching, travel and player projections. Times ET.';
+ }
 }
 function restoreMatchHeading(){
  var hh=document.getElementById('ixh'); if(!hh || hh.getAttribute('data-bh-head')!=='1') return;
@@ -310,6 +315,11 @@ function restoreMatchHeading(){
  if(saved && saved.indexOf('Week ')===0) hh.innerHTML=saved;
  hh.removeAttribute('data-bh-head');
  var wk=document.getElementById('wk'); if(wk) wk.hidden=false;
+ var ss=document.getElementById('ixs');
+ if(ss && ss.getAttribute('data-bh-sub')==='1'){
+  if((location.hash||'')!=='#bowls' && ss.getAttribute('data-bh-saved')) ss.innerHTML=ss.getAttribute('data-bh-saved');
+  ss.removeAttribute('data-bh-sub');
+ }
 }
 function gameRoot(){
  var r=document.getElementById('bh-game');
@@ -366,6 +376,15 @@ document.addEventListener('click', function(e){
   if(gameId) showGame(gameId);
  }
 });
+document.addEventListener('click', function(e){
+ var b=e.target.closest && e.target.closest('[data-cfb-bowl]');
+ if(!b) return;
+ var id=b.getAttribute('data-cfb-bowl');
+ if(!id) return;
+ e.preventDefault();
+ location.hash='#bowl-game-'+id;
+ setTimeout(function(){ var ov=document.getElementById('cfb-modal-ov'); if(ov) ov.remove(); }, 0);
+}, true);
 window.addEventListener('hashchange', route);
 route();
 })();
