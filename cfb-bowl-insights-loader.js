@@ -10,13 +10,13 @@ function addNav(){
  var links=[].slice.call(side.querySelectorAll('a'));
  var after=links.filter(function(a){return /#bowls$/.test(a.getAttribute('href')||'')})[0] || links.filter(function(a){return /^Matchups$/.test(a.textContent.trim())})[0];
  if(!after) return false;
- var a=document.createElement('a'); a.href=onIndex?HASH:'index.html'+HASH; a.textContent='Bowl Insights'; a.setAttribute('data-bi-nav','1');
+ var a=document.createElement('a'); a.href=onIndex?'#bowls':'index.html#bowls'; a.textContent='Bowl Insights'; a.setAttribute('data-bi-nav','1');
  after.parentNode.insertBefore(a, after.nextSibling);
  a.addEventListener('click', function(){ load(); });
  mark(side); return true;
 }
 function mark(side){
- var on=onIndex && location.hash===HASH;
+ var on=onIndex && (location.hash==='#bowls' || location.hash.indexOf('#bowl-game-')===0 || location.hash===HASH);
  [].forEach.call(side.querySelectorAll('a'), function(a){
   if(a.hasAttribute('data-bi-nav')){ if(on){a.className='cur';a.setAttribute('aria-current','page')} else {a.classList.remove('cur');a.removeAttribute('aria-current')} }
   else if(on && a.classList.contains('cur')){ a.classList.remove('cur'); a.removeAttribute('aria-current'); }
@@ -25,8 +25,8 @@ function mark(side){
 function load(){
  if(loading) return loading;
  loading=new Promise(function(res,rej){
-  var css=document.createElement('link'); css.rel='stylesheet'; css.href='cfb-bowl-insights.css?v=1231a'; document.head.appendChild(css);
-  var s=document.createElement('script'); s.src='cfb-bowl-insights.js?v=1231a'; s.onload=res; s.onerror=rej; document.body.appendChild(s);
+  var css=document.createElement('link'); css.rel='stylesheet'; css.href='cfb-bowl-hub.css?v=1231b'; document.head.appendChild(css);
+  var s=document.createElement('script'); s.src='cfb-bowl-hub.js?v=1231b'; s.onload=res; s.onerror=rej; document.body.appendChild(s);
  });
  return loading;
 }
@@ -89,7 +89,9 @@ function hide(){
  },0);
 }
 function route(){
- if(onIndex && location.hash===HASH) show(); else hide();
+ if(onIndex && location.hash===HASH){ location.replace('#bowls'); return; }
+ if(onIndex && (location.hash==='#bowls' || location.hash.indexOf('#bowl-game-')===0)) load();
+ hide();
  var side=document.querySelector('aside.sl-side'); if(side) setTimeout(function(){mark(side)},0);
 }
 function boot(){
