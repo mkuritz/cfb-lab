@@ -6,6 +6,13 @@ var BI=null, HUB=null, filt='all', sort='time', gameId=null, tab='edges';
 function E(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
 function n1(v){return v==null||isNaN(v)?'—':(+v).toFixed(1)}
 function pc(v){return v==null||isNaN(v)?'—':Math.round(v*100)+'%'}
+function updatedEt(t){
+ if(!t) return 'Updated time unavailable';
+ var d=new Date(t); if(isNaN(d)) return 'Updated time unavailable';
+ var day=d.toLocaleDateString('en-US',{weekday:'short',timeZone:'America/New_York'});
+ var tm=d.toLocaleTimeString('en-US',{hour:'numeric',minute:'2-digit',timeZone:'America/New_York'});
+ return 'Updated '+day+' '+tm+' ET';
+}
 function etDay(t){return new Date(t).toLocaleDateString('en-CA',{timeZone:'America/New_York'})}
 function etT(t){var d=new Date(t);return d.toLocaleDateString('en-US',{weekday:'short',month:'short',day:'numeric',timeZone:'America/New_York'})+' · '+d.toLocaleTimeString('en-US',{hour:'numeric',minute:'2-digit',timeZone:'America/New_York'})+' ET'}
 function todayET(){return new Date().toLocaleDateString('en-CA',{timeZone:'America/New_York'})}
@@ -80,7 +87,7 @@ function overviewHtml(){
   '<div class="bh-filters">'+pill('all','All',filt==='all')+pill('today','Today',filt==='today')+pill('tomorrow','Tomorrow',filt==='tomorrow')+pill('cfp','CFP',filt==='cfp')+
   pill('edge','Biggest edge',sort==='edge')+pill('outs','Most opt-outs',sort==='outs')+'</div>'+
   '<div class="bh-grid">'+(list.map(card).join('')||'<p class="mut">No games match this filter.</p>')+'</div>'+
-  '<p class="bh-note">Preview data built '+E(BI.generated||'')+'. Market lines are ESPN DraftKings, not the Dec 13 Bet Lab CFB desk lines. Rankings use the latest AP rank.</p>';
+  '<p class="bh-note">'+updatedEt(BI.generated)+'. Market lines are ESPN DraftKings, not the Dec 13 Bet Lab CFB desk lines. Rankings use the latest AP rank.</p>';
 }
 function placeOverview(){
  var body=document.getElementById('bowlbody'); if(!body) return;
