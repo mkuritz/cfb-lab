@@ -95,6 +95,19 @@ function openBowl(gid){
   setBody(box,h);
  });
 }
+function availTag(p){
+ /* Dec 31 2026: keep the row, tag availability so bowl opt-outs, draft declarations, portal departures and injuries are not shown as active. */
+ var elig=(p&&p.elig)||"",lab="",bad=true;
+ if(elig==="out"||elig==="exclude")lab="OUT";
+ else if(elig==="flag")lab=p.inj||"Listed";
+ else if(elig==="conflict")lab="Conflict";
+ else if(elig==="expired")lab="Prior report expired";
+ else if(elig==="unknown")lab="Unknown";
+ else if(elig==="cleared"){lab="Cleared";bad=false}
+ else if(elig==="available"){lab="Available";bad=false}
+ if(!lab)return "";
+ return ' <span class="role-pill '+(bad?"bn":"st")+'">'+E(lab)+'</span>';
+}
 function openTeam(id){
  id=String(id);
  var box=panel("Team");
@@ -121,7 +134,7 @@ function openTeam(id){
    }).join("");
   }
   if(lead.length){
-   h+='<h3 class="bw-mh">Top players by total yards</h3><div class="bw-macts">'+lead.map(function(p){return '<a href="#" class="bw-tpill" data-cfb-player="'+E(p.id)+'">'+E(p.nm)+' <span class="mut">'+E(p.pos||"")+'</span></a>'}).join("")+'</div>';
+   h+='<h3 class="bw-mh">Top players by total yards</h3><div class="bw-macts">'+lead.map(function(p){return '<a href="#" class="bw-tpill" data-cfb-player="'+E(p.id)+'">'+E(p.nm)+' <span class="mut">'+E(p.pos||"")+'</span>'+availTag(p)+'</a>'}).join("")+'</div>';
   }
   h+='<div class="bw-macts" style="margin-top:14px"><a class="bw-tpill" href="power.html#t'+E(id)+'">Power Rankings row →</a><a class="bw-tpill" href="index.html#bowls">Bowls &amp; CFP →</a></div>';
   setBody(box,h);
