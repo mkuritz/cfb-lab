@@ -139,7 +139,7 @@ function openPlayerModal(aid){
     h+='<h3 style="margin:16px 0 6px;font-size:13px;text-transform:uppercase;letter-spacing:.04em;color:#94a3b8">🎯 Active Player Props &amp; Matchup Intel</h3>'
      +'<div class="card wrap" style="padding:0"><table><tr><th>Market</th><th>Side &amp; Line</th><th>Our Proj</th><th>Ours</th><th>Book Fair</th><th>Edge</th><th>Best</th><th>Slip</th></tr>'
      +pProps.map(function(pr){
-      var po=pr.side==="Over"?pr.ours:(1-pr.ours),pf=pr.side==="Over"?pr.fair:(1-pr.fair);
+      var po=pr.ours==null?null:(pr.side==="Over"?pr.ours:1-pr.ours),pf=pr.fair==null?null:(pr.side==="Over"?pr.fair:1-pr.fair);
       return '<tr><td><b>'+E(pr.mk)+'</b>'+(pr.hit_l5?' <span class="hit-pill">'+E(pr.hit_l5)+' L5</span>':'')+'</td><td>'+E(pr.side)+' '+pr.line+'</td><td><b>'+pr.proj+'</b></td><td>'+pc(po)+'</td><td>'+pc(pf)+'</td><td>'+edge(pr.edge)+'</td><td>'+(pr.best?am(pr.best[0])+' <span class="mut sm">'+E(pr.best[1])+'</span>':'—')+'</td><td><a class="sl-bl-btn" href="https://betlab.sportslabshq.com/?sport=cfb&amp;addleg='+encodeURIComponent(pid+"|"+pr.mk)+'" target="_blank" rel="noopener">➕ Slip</a></td></tr>';
      }).join("")
      +(pAtd?'<tr><td><b>Anytime TD</b> <span class="role-pill st">'+E(pAtd.tier)+'</span></td><td>Yes 0.5</td><td><span class="mut sm">Season</span> <b>'+pAtd.td_season+' TD / '+pAtd.gp+'G</b></td><td><b>'+pc(pAtd.p)+'</b></td><td>'+pc(pAtd.nv)+'</td><td>'+edge(pAtd.ev)+'</td><td>'+am(pAtd.price)+' <span class="mut sm">'+E(pAtd.book)+'</span></td><td><a class="sl-bl-btn" href="https://betlab.sportslabshq.com/?sport=cfb&amp;addleg='+encodeURIComponent(pid+"|Anytime TD")+'" target="_blank" rel="noopener">➕ Slip</a></td></tr>':'')

@@ -3,7 +3,7 @@
 <div id="out"></div>
 <footer>Spreads and totals compare the current consensus with our Sports Labs ratings line. Opening lines are not tracked for CFB yet. Trench matchup percentiles use opponent-adjusted Pass Block, Run Block, Stuff Rate, Line Yards, and Defensive Havoc. Tap any player to open their Usage &amp; Game Log Drawer.</footer></div><script>CFB.data(function(D){
  var E=CFB.E,L=D.line_impact||[],sel="";
- sub.textContent="Week "+D.next+" Featured Slate ("+L.length+" games) · Current Spreads vs. Our Line, Stadium Weather, O-Line vs. D-Line Trench Advantages & Starter Prop Impact Cascades."+(D.inj_health&&D.inj_health.note?" "+D.inj_health.note:"");
+ sub.textContent=(D.slate_label||("Week "+D.next))+" Featured Slate ("+L.length+" games) · Current Spreads vs. Our Line, Stadium Weather, O-Line vs. D-Line Trench Advantages & Starter Prop Impact Cascades."+(D.inj_health&&D.inj_health.note?" "+D.inj_health.note:"");
  function draw(){
   gsel.innerHTML='<button type="button" class="'+(sel===""?"on":"")+'" data-k="">All Featured Games ('+L.length+')</button>'+L.map(g=>'<button type="button" class="'+(sel===g.key?"on":"")+'" data-k="'+E(g.key)+'">'+E(g.short)+'</button>').join("");
   gsel.querySelectorAll("button").forEach(b=>b.onclick=function(){sel=b.getAttribute("data-k")||"";draw()});
