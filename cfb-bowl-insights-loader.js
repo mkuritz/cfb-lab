@@ -25,8 +25,8 @@ function mark(side){
 function load(){
  if(loading) return loading;
  loading=new Promise(function(res,rej){
-  var css=document.createElement('link'); css.rel='stylesheet'; css.href='cfb-bowl-hub.css?v=1231b'; document.head.appendChild(css);
-  var s=document.createElement('script'); s.src='cfb-bowl-hub.js?v=1231b'; s.onload=res; s.onerror=rej; document.body.appendChild(s);
+  var css=document.createElement('link'); css.rel='stylesheet'; css.href='cfb-bowl-hub.css?v=0102a'; document.head.appendChild(css);
+  var s=document.createElement('script'); s.src='cfb-bowl-hub.js?v=0102a'; s.onload=res; s.onerror=rej; document.body.appendChild(s);
  });
  return loading;
 }

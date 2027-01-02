@@ -4,6 +4,18 @@
 (function(){'use strict';
 var BI=null, HUB=null, filt='all', sort='time', gameId=null, tab='edges';
 function E(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+// Jan 2 2027: neutral source labels at render time (no sportsbook or data-source names on the page). Display only; data unchanged.
+function NS(s){
+ s=String(s==null?'':s);
+ if(!s) return s;
+ if(/accuweather/i.test(s)) return 'Game weather forecast';
+ if(/^cfbd\b/i.test(s)) return s.replace(/^cfbd\b/i,'Season');
+ var m=s.match(/^(.*?)\s+(opt-outs|injury report)\s+(tracker|page)\b(.*)$/i);
+ if(m && !/^(bowl|team)/i.test(m[1])) s='Bowl '+m[2].toLowerCase()+' '+m[3].toLowerCase()+m[4];
+ s=s.replace(/cfb-lab-engine injury log/gi,'Injury log').replace(/https?:\/\/\S+/g,'').replace(/\s+\u00b7\s*$/,'').replace(/\s{2,}/g,' ').trim();
+ s=s.split(/;\s*/).map(function(x){return /sports betting dime/i.test(x)?'Bowl tracker':x}).join('; ');
+ return s;
+}
 function n1(v){return v==null||isNaN(v)?'—':(+v).toFixed(1)}
 function pc(v){return v==null||isNaN(v)?'—':Math.round(v*100)+'%'}
 function updatedEt(t){
@@ -87,7 +99,7 @@ function overviewHtml(){
   '<div class="bh-filters">'+pill('all','All',filt==='all')+pill('today','Today',filt==='today')+pill('tomorrow','Tomorrow',filt==='tomorrow')+pill('cfp','CFP',filt==='cfp')+
   pill('edge','Biggest edge',sort==='edge')+pill('outs','Most opt-outs',sort==='outs')+'</div>'+
   '<div class="bh-grid">'+(list.map(card).join('')||'<p class="mut">No games match this filter.</p>')+'</div>'+
-  '<p class="bh-note">'+updatedEt(BI.generated)+'. Market lines are ESPN DraftKings, not the Dec 13 Bet Lab CFB desk lines. Rankings use the latest AP rank.</p>';
+  '<p class="bh-note">'+updatedEt(BI.generated)+'. Market lines are the current book lines, not the Dec 13 Bet Lab CFB desk lines. Rankings use the latest AP rank.</p>';
 }
 function placeOverview(){
  var body=document.getElementById('bowlbody'); if(!body) return;
@@ -154,7 +166,7 @@ function lineChart(g){
  function mark(v,y,col,lab,ty){ if(v==null||isNaN(v)) return ''; return '<circle cx="'+x(v)+'" cy="'+y+'" r="7" fill="'+col+'"></circle><text x="'+x(v)+'" y="'+ty+'" fill="#d7e3f4" font-size="11" text-anchor="middle">'+E(lab)+'</text><text x="'+x(v)+'" y="'+(ty+13)+'" fill="#d7e3f4" font-size="11" text-anchor="middle">'+E(favText(a.ab,h.ab,v))+'</text>'; }
  return '<svg class="bh-svg" viewBox="0 0 360 150" role="img" aria-label="Our line versus market and opener"><line x1="40" y1="96" x2="320" y2="96" stroke="#2a3a55" stroke-width="4"/>'+
   mark(ours,96,'#4ea3ff','Ours',18)+mark(cur,96,'#ffd089','Market',48)+mark(op,96,'#93a4bd','Open',128)+'</svg>'+
-  '<p class="bh-note">Betting spread from the home side. Our line uses team ratings (positive model edge means the home team is favored). Market and opener are ESPN DraftKings.</p>';
+  '<p class="bh-note">Betting spread from the home side. Our line uses team ratings (positive model edge means the home team is favored). Market and opener are the current book lines.</p>';
 }
 function availBars(g){
  function stack(t){
@@ -272,14 +284,14 @@ function whoHtml(g){
   return '<div class="card"><h3>'+E(t.nm)+' · Who\'s playing</h3><p class="mut sm">Availability last checked '+E(t.avail_checked||'—')+'</p>'+
    (rows.length?rows.map(function(r){
     var tag=r.avail==='out'?(r.tag==='opt-out'?'Opted out (NFL Draft)':r.tag==='portal'?'Transfer portal':r.tag==='suspended'?'Suspended':'Injured / out'):(r.avail==='questionable'?'Questionable / undecided':'Reported playing');
-    return '<div style="padding:6px 0;border-top:1px solid #1c2a40">'+(r.aid?'<a href="#" data-cfb-player="'+E(r.aid)+'">'+E(r.n)+'</a>':E(r.n))+' <span class="mut sm">'+E(r.pos||'')+'</span> '+(r.avail==='out'?'<span class="bh-tag">OUT</span> ':'')+'<span class="bh-badge">'+E(tag)+'</span><div class="bh-note">'+E(r.src||'')+(r.date?' · '+E(r.date):'')+(r.conf==='unconfirmed'?' · unconfirmed':'')+'</div></div>';
+    return '<div style="padding:6px 0;border-top:1px solid #1c2a40">'+(r.aid?'<a href="#" data-cfb-player="'+E(r.aid)+'">'+E(r.n)+'</a>':E(r.n))+' <span class="mut sm">'+E(r.pos||'')+'</span> '+(r.avail==='out'?'<span class="bh-tag">OUT</span> ':'')+'<span class="bh-badge">'+E(tag)+'</span><div class="bh-note">'+E(NS(r.src)||'')+(r.date?' · '+E(r.date):'')+(r.conf==='unconfirmed'?' · unconfirmed':'')+'</div></div>';
    }).join(''):'<p class="mut">No bowl absences reported in the sources checked.</p>')+'</div>';
  }
  return side(g.a)+side(g.h);
 }
 function contextHtml(g){
- return '<div class="bi-grid" style="display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(240px,1fr))">'+['a','h'].map(function(s){var t=g[s];return '<div class="card"><h3>'+E(t.nm)+'</h3><p>Travel: '+(t.travel_mi==null?'—':E(t.travel_mi)+' mi')+'</p><p>Days since last game: '+(t.rest_days==null?'—':E(t.rest_days))+'</p><p>'+E((t.coach&&t.coach.text)||'No coaching note')+'</p><p class="bh-note">'+E((t.coach&&t.coach.src)||'')+'</p></div>'}).join('')+'</div>'+
-  (g.wx?'<div class="card"><h3>Weather</h3><p>'+E(wxIcon(g)||'—')+'</p><p class="bh-note">'+E(g.wx.src||'')+'</p></div>':'');
+ return '<div class="bi-grid" style="display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(240px,1fr))">'+['a','h'].map(function(s){var t=g[s];return '<div class="card"><h3>'+E(t.nm)+'</h3><p>Travel: '+(t.travel_mi==null?'—':E(t.travel_mi)+' mi')+'</p><p>Days since last game: '+(t.rest_days==null?'—':E(t.rest_days))+'</p><p>'+E((t.coach&&t.coach.text)||'No coaching note')+'</p><p class="bh-note">'+E(NS(t.coach&&t.coach.src)||'')+'</p></div>'}).join('')+'</div>'+
+  (g.wx?'<div class="card"><h3>Weather</h3><p>'+E(wxIcon(g)||'—')+'</p><p class="bh-note">'+E(NS(g.wx.src)||'')+'</p></div>':'');
 }
 function historyHtml(g){
  function rec(t){ var b=t.bowl_hist; if(!b) return ''; return '<div class="card"><h3>'+E(t.nm)+' bowl history</h3><p>Straight up '+E((b.su||[]).join('-'))+' · ATS '+E((b.ats||[]).join('-'))+'</p></div>'; }
